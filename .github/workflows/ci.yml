@@ -31,6 +31,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      # num projeto de criptografia, biblioteca com falha conhecida chegando no
+      # navegador de alguem e pior do que o site ficar um dia sem subir. so
+      # producao: ferramenta de teste nao vai pro navegador de ninguem
+      - name: Dependencias que vao pro navegador
+        run: npm audit --omit=dev --audit-level=high
+
   # separado do resto porque baixa um navegador inteiro e demora bem mais.
   # assim da pra ver de longe se o que quebrou foi a tela ou o nucleo
   navegador:

@@ -631,6 +631,9 @@ export const pt: Dict = {
     classic: 'Clássicas, pra aprender',
     onlyText: 'Cifra clássica só funciona em texto, não em arquivo.',
     noKey: 'Essa aqui não usa senha.',
+    auto: 'Lacrado neste site',
+    autoNote:
+      'Aqui você não escolhe: o site lê do próprio arquivo se a chave veio de PBKDF2 ou de Argon2id, e usa a certa sozinho.',
     kdfNote: { aes: 'rápido', argon: 'mais duro de quebrar' },
     argonNote:
       'O Argon2id troca a senha por chave usando 64 MB de memória, além de tempo. Placa de vídeo quebra PBKDF2 rápido porque roda milhares de contas ao mesmo tempo, mas não tem 64 MB sobrando por núcleo pra sustentar isso. Em troca, demora alguns segundos a mais aqui do seu lado.',

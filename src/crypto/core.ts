@@ -215,6 +215,14 @@ export const openStream = async (
 
   if (!meta) throw new CryptoError('corrupted')
 
+  // cada bloco e autenticado e a ordem tambem, mas isso sozinho nao impede
+  // alguem de cortar o fim do arquivo: a leitura so para quando os bytes
+  // acabam, e ninguem percebe. o tamanho original viaja cifrado no bloco 0
+  // justamente pra fechar esse buraco
+  const entregue = parts.reduce((total, parte) => total + (parte as Uint8Array).length, 0)
+
+  if (entregue !== meta.size) throw new CryptoError('corrupted')
+
   return { blob: new Blob(parts, { type: meta.type || 'application/octet-stream' }), meta }
 }
 

@@ -68,7 +68,11 @@ export const CipherPage = ({ mode }: { mode: Mode }) => {
         return
       }
 
-      run({ kind: mode === 'encrypt' ? 'encrypt-file' : 'decrypt-file', file, password })
+      // o algo so vai na ida. na volta ele e lido do cabecalho do proprio
+      // arquivo, e era justamente aqui que a escolha do Argon2id sumia
+      if (mode === 'encrypt') run({ kind: 'encrypt-file', file, password, algo })
+      else run({ kind: 'decrypt-file', file, password })
+
       return
     }
 
@@ -173,39 +177,16 @@ export const CipherPage = ({ mode }: { mode: Mode }) => {
           )}
 
           <div className="mt-7 grid gap-6">
-            {needsKey ? (
-              <PasswordField
-                value={password}
-                onChange={(value) => {
-                  setPassword(value)
-                  if (status !== 'idle') reset()
-                }}
-                withMeter={mode === 'encrypt' && seguro}
-              />
-            ) : (
-              <p className="m-0 text-[0.85rem] text-faint">{t.methods.noKey}</p>
-            )}
-
-            {asksConfirm && (
-              <div>
-                <label className="eyebrow block mb-1" htmlFor={confirmId}>
-                  {t.form.confirm}
-                </label>
-                <input
-                  id={confirmId}
-                  className="field"
-                  type="password"
-                  value={confirm}
-                  autoComplete="off"
-                  onChange={(event) => setConfirm(event.target.value)}
-                />
-                {mismatch && (
-                  <p className="m-0 mt-2 text-[0.82rem] text-wax" role="alert">
-                    {t.form.mismatch}
-                  </p>
-                )}
-              </div>
-            )}
+            <MethodPicker
+              detectado={mode === 'decrypt'}
+              value={method}
+              textMode={tab === 'text'}
+              disabled={busy}
+              onChange={(id) => {
+                setMethod(id)
+                reset()
+              }}
+            />
 
             {tab === 'file' && seguro && (
               <div>
@@ -243,15 +224,39 @@ export const CipherPage = ({ mode }: { mode: Mode }) => {
               </div>
             )}
 
-            <MethodPicker
-              value={method}
-              textMode={tab === 'text'}
-              disabled={busy}
-              onChange={(id) => {
-                setMethod(id)
-                reset()
-              }}
-            />
+            {needsKey ? (
+              <PasswordField
+                value={password}
+                onChange={(value) => {
+                  setPassword(value)
+                  if (status !== 'idle') reset()
+                }}
+                withMeter={mode === 'encrypt' && seguro}
+              />
+            ) : (
+              <p className="m-0 text-[0.85rem] text-faint">{t.methods.noKey}</p>
+            )}
+
+            {asksConfirm && (
+              <div>
+                <label className="eyebrow block mb-1" htmlFor={confirmId}>
+                  {t.form.confirm}
+                </label>
+                <input
+                  id={confirmId}
+                  className="field"
+                  type="password"
+                  value={confirm}
+                  autoComplete="off"
+                  onChange={(event) => setConfirm(event.target.value)}
+                />
+                {mismatch && (
+                  <p className="m-0 mt-2 text-[0.82rem] text-wax" role="alert">
+                    {t.form.mismatch}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -632,6 +632,9 @@ export const en = {
     classic: 'Classic, for learning',
     onlyText: 'Classic ciphers only work on text, not on files.',
     noKey: 'This one takes no password.',
+    auto: 'Sealed on this site',
+    autoNote:
+      'There is nothing to pick here: the site reads from the file itself whether the key came from PBKDF2 or Argon2id, and uses the right one on its own.',
     kdfNote: { aes: 'fast', argon: 'harder to crack' },
     argonNote:
       'Argon2id turns the password into a key using 64 MB of memory as well as time. A graphics card breaks PBKDF2 quickly because it runs thousands of those sums at once, but it does not have 64 MB to spare per core to sustain this. In exchange, it takes a few seconds longer on your side.',
