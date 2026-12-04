@@ -52,3 +52,21 @@ describe('o cartao de compartilhamento', () => {
     expect(cartao).toBeGreaterThan(geral)
   })
 })
+
+describe('a politica de seguranca da pagina', () => {
+  const csp = vercel.headers
+    .find((h) => h.source === '/(.*)')
+    ?.headers.find((h) => h.key === 'Content-Security-Policy')?.value
+
+  // o Argon2id e WebAssembly, e navegador recusa compilar WebAssembly quando
+  // o CSP nao libera. isso foi pro ar quebrado uma vez
+  it('deixa o WebAssembly do Argon2id rodar', () => {
+    expect(csp).toContain("'wasm-unsafe-eval'")
+  })
+
+  it('continua proibindo o site de mandar qualquer coisa pra fora', () => {
+    expect(csp).toContain("connect-src 'self'")
+    expect(csp).not.toContain("'unsafe-eval';")
+    expect(csp).not.toContain('connect-src *')
+  })
+})
